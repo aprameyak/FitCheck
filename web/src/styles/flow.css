@@ -270,9 +270,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.35), transparent 18%),
-    linear-gradient(transparent 70%, rgba(0, 0, 0, 0.5));
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .fc-frame {
@@ -917,13 +915,13 @@
 .fc-shimmer {
   height: 200px;
   border-radius: 12px;
-  background: linear-gradient(100deg, var(--bg-3) 30%, var(--bg-1) 50%, var(--bg-3) 70%) 0 0 / 300% 100%;
-  animation: fc-shimmer 1.4s linear infinite;
+  background: var(--bg-3);
+  animation: fc-shimmer 1.4s ease-in-out infinite;
 }
 
 @keyframes fc-shimmer {
-  to {
-    background-position: -150% 0;
+  50% {
+    opacity: 0.55;
   }
 }
 
