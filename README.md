@@ -69,6 +69,22 @@ make api-snowflake   # Snowflake store and Cortex stylist (env/snowflake.env)
 
 Point the model base URLs at your own Ollama or vLLM server to keep inference local. `make ollama-pull` fetches the tagger model.
 
+### Running fully offline
+
+A fresh clone runs fully offline with no configuration. Every adapter defaults to a fake or fixture that needs no network, API key, or external renderer:
+
+| Adapter | Default | Offline behavior |
+| --- | --- | --- |
+| `FITCHECK_STORE` | `sqlite` | Closet kept in `.fitcheck/`; no server needed |
+| `FITCHECK_TAGGER` | `fake` | Color-only tagging from the image, no vision API |
+| `FITCHECK_CUTOUT` | `none` | No background removal |
+| `FITCHECK_TRYON` | `overlay` | Flat garment overlay, no external renderer |
+| `FITCHECK_WEATHER` | `fixture` | Static 7-day forecast |
+| `FITCHECK_CALENDAR` | `fixture` | Static calendar events |
+| `FITCHECK_STYLIST` | `template` | Rule-based verdict explanation, no chat API |
+
+Set the slot back to its offline value to force the fake when an OpenAI-compatible API or renderer is misbehaving, e.g. `FITCHECK_TAGGER=fake` or `FITCHECK_TRYON=overlay`. Only `FITCHECK_STORE=sqlite|memory`, `FITCHECK_TAGGER=fake`, `FITCHECK_CUTOUT=none`, `FITCHECK_TRYON=overlay`, `FITCHECK_WEATHER=fixture`, `FITCHECK_CALENDAR=none|fixture` and `FITCHECK_STYLIST=template` run without external services.
+
 ### Checks
 
 ```bash
